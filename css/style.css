@@ -1,0 +1,308 @@
+@font-face {
+  font-family: "Ninebot Display";
+  src: url("../fonts/NinebotDisplay_v0.100.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../fonts/SpaceGrotesk-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../fonts/SpaceGrotesk-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MiSans";
+  src: url("../fonts/MiSans-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+4E00-9FFF, U+3400-4DBF, U+F900-FAFF, U+3000-303F, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "MiSans";
+  src: url("../fonts/MiSans-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+4E00-9FFF, U+3400-4DBF, U+F900-FAFF, U+3000-303F, U+FF00-FFEF;
+}
+
+:root {
+  --s: 1;
+  --ink: #1e1e1e;
+  --muted: #979797;
+  --line: #cccccc;
+  --display: "Ninebot Display", "Space Grotesk", sans-serif;
+  --cjk: "MiSans", "Space Grotesk", system-ui, sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overscroll-behavior: none;
+  touch-action: none;
+  background: #f7f7f5;
+  color: var(--ink);
+  font-family: var(--cjk);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  overflow: hidden;
+  --cell: 24px;
+  background-color: #f3f3f1;
+  background-image:
+    linear-gradient(rgba(30, 30, 30, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 30, 30, 0.06) 1px, transparent 1px),
+    radial-gradient(900px 620px at 50% 42%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 70%);
+  background-size: var(--cell) var(--cell), var(--cell) var(--cell), auto;
+  background-position: -1px -1px;
+}
+
+button { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+
+body.has-cursor,
+body.has-cursor * { cursor: none; }
+
+.mark,
+.count {
+  position: fixed;
+  z-index: 12;
+  left: 0;
+  right: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  text-align: center;
+  pointer-events: none;
+}
+
+.mark {
+  top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(24px, 3.2vw, 36px);
+  font-size: clamp(0.75rem, 1.25vw, 0.9375rem);
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.count {
+  bottom: calc(20px * var(--s));
+  font-size: calc(11px * var(--s));
+  letter-spacing: 0.18em;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  perspective: none;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.drift,
+.plane {
+  position: absolute;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+.drift { top: calc(45% + 40px); }
+
+.plane { top: 0; }
+
+.stage,
+.mark,
+.count {
+  transition: filter 0.6s var(--ease);
+}
+
+body.is-open .stage,
+body.is-open .mark,
+body.is-open .count {
+  filter: blur(calc(4px * var(--s)));
+}
+
+.card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(108px * var(--s));
+  height: calc(108px * var(--s));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  box-shadow: none;
+  transform-origin: center center;
+  touch-action: none;
+  will-change: transform;
+}
+
+.card.is-hot {
+  box-shadow: 0 calc(16px * var(--s)) calc(36px * var(--s)) rgba(30, 30, 30, 0.12);
+}
+
+.loose {
+  position: fixed;
+  inset: 0;
+  z-index: 24;
+  pointer-events: none;
+}
+
+.card.is-loose {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  box-shadow: 0 calc(18px * var(--s)) calc(40px * var(--s)) rgba(30, 30, 30, 0.12);
+  will-change: auto;
+}
+
+.sector {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  padding: calc(8px * var(--s)) calc(6px * var(--s));
+  border: 0;
+  background: transparent;
+  font-family: "Space Grotesk", var(--cjk);
+  font-size: calc(11px * var(--s));
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.card__media,
+.viewer__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+}
+
+.card__media img,
+.card__media video,
+.viewer__media img,
+.viewer__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  -webkit-user-drag: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+.card__media video::-webkit-media-controls-start-playback-button,
+.card__media video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
+.viewer {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 8;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  overflow: hidden;
+  box-shadow: none;
+  transition:
+    transform 0.8s var(--ease),
+    width 0.8s var(--ease),
+    height 0.8s var(--ease);
+}
+
+.viewer[hidden] { display: none; }
+
+.viewer__media img { object-fit: contain; background: #f7f7f5; }
+
+.cursor {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 30;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  pointer-events: none;
+  color: var(--ink);
+  will-change: transform;
+  transition: opacity 0.2s linear;
+}
+
+.cursor.is-off { opacity: 0; }
+
+body.has-cursor .cursor { display: block; }
+
+.cursor span,
+.cursor span::before {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 1px;
+  background: currentColor;
+}
+
+.cursor span { transform: translate(-50%, -50%); transition: transform 0.35s var(--ease); }
+
+.cursor span::before {
+  content: "";
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+body.is-open .cursor span { transform: translate(-50%, -50%) rotate(45deg); }
+
+@media (max-width: 900px) {
+  .mark { top: max(28px, calc(env(safe-area-inset-top, 0px) + 14px)); }
+}
+
+@media (max-width: 480px) {
+  .mark {
+    top: max(32px, calc(env(safe-area-inset-top, 0px) + 16px));
+    height: clamp(22px, 6vw, 28px);
+    font-size: clamp(0.625rem, 3.2vw, 0.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plane,
+  .card,
+  .viewer,
+  .cursor span { transition: none; }
+}
