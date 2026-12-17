@@ -1,6 +1,3 @@
-const BLANK =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%23fff'/%3E%3C/svg%3E";
-
 const PLATES = [
   { image: "images1/1_1.png?v=ch3" },
   { image: "images1/1_2.png?v=ch3" },
@@ -23,9 +20,9 @@ const PLATES = [
   { image: "images1/3_1.png?v=ch3" },
   { image: "images1/3_2.png?v=ch3" },
   { image: "images1/3_3.png?v=ch3" },
-  { image: BLANK },
-  { image: BLANK },
-  { image: BLANK },
+  { image: "images1/3_4.png?v=fonts" },
+  { image: "images1/3_5.png?v=fonts" },
+  { image: "images1/3_6.png?v=fonts" },
   { image: "images1/3_7.png?v=ch3" },
   { image: "images1/3_8.png?v=ch3" },
   { image: "images1/3_9.png?v=ch3" },
